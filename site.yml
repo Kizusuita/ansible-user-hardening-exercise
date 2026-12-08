@@ -1,0 +1,6 @@
+---
+- name: Apply Hardening
+  hosts: managed
+  become: true
+  roles:
+    - harden

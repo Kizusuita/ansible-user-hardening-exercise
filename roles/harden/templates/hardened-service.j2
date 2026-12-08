@@ -1,0 +1,18 @@
+[Unit]
+Description={{ service_desc }}
+After=network.target
+
+[Service]
+Type=simple
+ExecStart={{ service_exec }}
+Restart={{ service_restart_policy }}
+User={{ service_user }}
+
+# ----- Hardening -----
+NoNewPriviledges={{ service_no_new_privileges }}
+ProtectSystem={{ service_protect_system }}
+ProtectHome={{ service_protect_home }}
+PrivateTmp={{ service_private_tmp }}
+
+[Install]
+WantedBy=multi-user.target

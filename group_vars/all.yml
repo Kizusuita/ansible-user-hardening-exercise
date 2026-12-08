@@ -1,0 +1,26 @@
+ansible_user: Kizusuita
+
+# ----- User Config -----
+admin_user: labadmin
+admin_shell: /bin/bash
+admin_groups:
+  - wheel
+
+# ----- SSH Hardening -----
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_pubkey_authentication: "yes"
+
+# ----- Service Config -----
+service_name: hello-daemon
+service_desc: "Dummy service for Ansible practice"
+service_exec: /usr/bin/sleep infinity
+service_restart_policy: on_failure
+service_user: "{{ admin_user }}"
+
+# ----- systemd Hardening -----
+service_no_new_privleges: "true"
+service_protect_system: strict
+service_protect_home: "true"
+service_private_tmp: "true"
